@@ -2,13 +2,13 @@
 
 **Machine Learning for Mechanical Systems, Politecnico di Milano (2026/27)**
 
-This project trains sequence models to generate pen trajectories for handwritten characters, learned from human demonstrations. The long-term goal is a trajectory that a simulated robotic manipulator can follow. The model receives a character and produces its trajectory step by step, as a sequence of pen displacements and pen states:
+This project trains sequence models to generate pen trajectories for handwritten characters, learned from human demonstrations. The long-term goal is a trajectory that a simulated robotic manipulator can follow. Given a character, the model generates its trajectory step by step. At each step it reads the current pen position and predicts how the pen moves next:
 
 $$
-p(\mathbf{x}_t \mid \mathbf{x}_{1:t-1},\ c), \qquad \mathbf{x}_t = (\Delta x_t,\ \Delta y_t,\ s_t)
+\mathbf{p}_t = (x_t,\ y_t) \;\longrightarrow\; (\Delta x_t,\ \Delta y_t,\ s_{t+1}), \qquad \mathbf{p}_{t+1} = \mathbf{p}_t + (\Delta x_t,\ \Delta y_t)
 $$
 
-where $c$ is the character and $s_t$ is the pen state (down, up or end of character).
+Here $\mathbf{p}_t$ is the absolute pen position, given to the model together with the character $c$. $(\Delta x_t, \Delta y_t)$ is the predicted displacement, and $s_{t+1}$ is the predicted pen state (down, up or end of character). The new position $\mathbf{p}_{t+1}$ becomes the next input, and the LSTM's hidden state carries the history of earlier positions.
 
 > **Status:** work in progress. The preprocessing pipeline and two LSTM generators are implemented. The baseline, the Transformer comparison, quantitative evaluation and robot execution are planned (see [Roadmap](#roadmap)).
 
